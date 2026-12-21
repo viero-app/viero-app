@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Viero</title>
+  <meta name="description" content="Viero Privacy Policy covering on-device Health Connect, Apple HealthKit, FamilyControls, and Crashlytics." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">V</span>
+        <span>Viero</span>
+      </a>
+      <nav>
+        <a href="index.html">Support</a>
+        <a class="active" href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Viero Privacy Policy</h1>
+      <p class="meta">
+        <strong>Last Updated:</strong> December 21, 2026 &middot;
+        <strong>Contact:</strong> <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
+      </p>
+
+      <div class="card">
+        <p>
+          Viero ("we", "our", or "the App") is designed with an <strong>on-device-first privacy model</strong>. Your fitness activity, screen-time balances, and app-locking preferences stay on your phone and are never sold or shared with advertisers.
+        </p>
+
+        <h2>1. Data We Access (On-Device Only)</h2>
+
+        <h3>Health &amp; Fitness Data (Android Health Connect / Apple HealthKit)</h3>
+        <p>With your explicit permission, Viero reads only:</p>
+        <ul>
+          <li>Daily step counts</li>
+          <li>Workout / exercise session durations</li>
+          <li>Active calories burned</li>
+        </ul>
+        <p>
+          <strong>How we use it:</strong> Strictly on-device to calculate your earned screen-time minutes for the day.
+        </p>
+        <ul>
+          <li>We <strong>never</strong> upload, sell, or share Health Connect or HealthKit data with any third party, advertising network, data broker, or analytics platform.</li>
+          <li>Our use of information received from Google Health Connect adheres to the <strong>Health Connect Permissions Policy</strong>, including the <strong>Limited Use</strong> requirements.</li>
+          <li>Our use of Apple HealthKit data adheres to Apple's <strong>App Review Guidelines (Section 5.1.3)</strong> and is never used for advertising, marketing, or data mining.</li>
+        </ul>
+
+        <h3>App Usage &amp; Shielding Data (Android Usage Access / iOS FamilyControls)</h3>
+        <ul>
+          <li><strong>Android:</strong> With your permission (<code>Usage Access</code> and <code>Display Over Other Apps</code>), Viero checks which app is currently in the foreground solely to enforce your selected Locked Apps and Strict Focus sessions. Foreground app events are processed locally in real time and are never uploaded.</li>
+          <li><strong>iOS:</strong> Viero uses Apple's <code>FamilyControls</code>, <code>ManagedSettings</code>, and <code>DeviceActivity</code> frameworks. App selections are represented as opaque system tokens managed by iOS and stored locally in the app's private App Group container; Viero cannot read your personal browsing history or app contents.</li>
+        </ul>
+
+        <h3>Local Storage, Diagnostic Logs &amp; Crash Reporting</h3>
+        <ul>
+          <li>Daily screen-time balances, streaks, conversion presets, and onboarding status are stored locally on your device (<code>SharedPreferences</code> on Android, <code>NSUserDefaults</code> on iOS).</li>
+          <li>Diagnostic logs (<code>VieroLogger</code>) are stored only in local memory (500-entry ring buffer) without personal identifiers and are <strong>only</strong> shared if you explicitly tap <strong>Settings &rarr; Send Logs</strong>.</li>
+          <li>Viero uses <strong>Firebase Crashlytics</strong> to collect anonymized crash stack traces, device/OS version, and non-personal state flags so we can diagnose and fix crashes quickly. Crash reports never include your health metrics or personal identity.</li>
+        </ul>
+
+        <h2>2. Subscriptions &amp; Payments</h2>
+        <p>
+          If you subscribe to <strong>Viero Pro</strong>, billing is processed securely by <strong>Google Play Billing</strong> (Android) or <strong>Apple App Store</strong> (iOS), managed via <strong>RevenueCat</strong>. Viero does not collect or store your credit card or payment details.
+        </p>
+
+        <h2>3. Data Deletion</h2>
+        <p>
+          Because Viero stores your activity and preferences locally on your device, uninstalling the App or clearing its storage immediately deletes all local data. You can revoke Health or App Blocking permissions at any time in your device's system Settings.
+        </p>
+
+        <h2>4. Children's Privacy</h2>
+        <p>
+          Viero is not directed to children under 13 without parental supervision, and we do not knowingly collect personal information from children.
+        </p>
+
+        <h2>5. Contact Us</h2>
+        <p>
+          For privacy questions or requests, email <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Viero</span>
+      <span>
+        <a href="index.html">Support</a> &middot;
+        <a href="terms.html">Terms of Service</a> &middot;
+        <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
