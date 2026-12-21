@@ -3,69 +3,291 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viero — Move to Unlock Screen Time</title>
-  <meta name="description" content="Viero is an on-device screen-time bank that turns daily steps, workouts, and focus sessions into earned screen time." />
-  <link rel="stylesheet" href="style.css" />
+  <title>Viero — Earn Your Screen Time</title>
+  <meta name="description" content="Lock distracting apps and unlock them by walking, working out, or completing Strict Focus sessions. 100% on-device privacy for iOS & Android." />
+  <link rel="icon" type="image/png" href="assets/viero-icon.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Viero — Don't Just Block. Earn Your Screen Time." />
+  <meta property="og:description" content="Turn daily steps, workouts, and phone-free Strict Focus into guilt-free screen time. Zero accounts, 100% on-device." />
+  <meta property="og:image" content="assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Viero — Earn Your Screen Time" />
+  <meta name="twitter:description" content="Walk, work out, or focus to unlock distracting apps. Zero accounts, 100% on-device." />
+  <meta name="twitter:image" content="assets/og-banner.png" />
+
+  <link rel="stylesheet" href="landing.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <header class="site-header">
+    <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">V</span>
+        <img src="assets/viero-icon.png" alt="Viero app icon" />
         <span>Viero</span>
       </a>
-      <nav>
-        <a class="active" href="index.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#support">Support</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
-    </header>
+      <a class="header-cta" href="mailto:viero.support@gmail.com?subject=Viero%20Beta%20Access&body=Hi%20Viero%20team%2C%0A%0AI'd%20love%20to%20join%20the%20Viero%20beta%20on%20(Android%20%2F%20iOS).">
+        Join Beta &rarr;
+      </a>
+    </div>
+  </header>
 
-    <main>
-      <span class="pill">On-Device Screen Time Bank</span>
-      <h1>Move to Unlock. Focus to Earn.</h1>
-      <p class="hero-sub">
-        Viero locks your most distracting apps by default and lets you earn screen-time minutes through real-world movement (Apple Health / Google Health Connect) and phone-free Focus sessions.
-      </p>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="dot"></span>
+            On-Device Screen Time Bank · iOS &amp; Android
+          </div>
+          <h1>Don't Just Block.<br /><span>Earn Your Apps.</span></h1>
+          <p class="hero-sub">
+            Viero locks your most distracting apps by default and lets you earn screen-time minutes through daily movement and phone-free Strict Focus sessions — with zero cloud accounts.
+          </p>
 
-      <div class="card">
-        <h2>Need Help or Found a Bug?</h2>
-        <p>
-          For support requests, subscription questions, or bug reports, email us directly. You can also export anonymized diagnostic logs right inside Viero under <strong>Settings &rarr; Support &amp; Diagnostics &rarr; Send Logs</strong>.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:viero.support@gmail.com?subject=Viero%20Support">Email viero.support@gmail.com</a>
-          <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+          <div class="eq-row" aria-label="Example earn-and-spend loop">
+            <div class="eq-box">
+              <strong>1,000 Steps</strong>
+              <span>Health Sync</span>
+            </div>
+            <span class="eq-sep">&rarr;</span>
+            <div class="eq-box">
+              <strong class="g">+5 min Banked</strong>
+              <span>Balanced Pace</span>
+            </div>
+            <span class="eq-sep">&rarr;</span>
+            <div class="eq-box">
+              <strong class="a">25m Focus</strong>
+              <span>+15 min Bonus</span>
+            </div>
+          </div>
+
+          <div class="cta-group">
+            <a class="btn btn-primary" href="mailto:viero.support@gmail.com?subject=Viero%20Beta%20Access&body=Hi%20Viero%20team%2C%0A%0AI'd%20love%20to%20join%20the%20Viero%20beta%20on%20(Android%20%2F%20iOS).">
+              Request Early Access (iOS &amp; Android)
+            </a>
+            <a class="btn btn-secondary" href="#screenshots">
+              See Viero in Action
+            </a>
+          </div>
+
+          <div class="store-status">
+            <span>• Launching soon on App Store &amp; Google Play</span>
+            <span>• Free up to 3 locked apps</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-shot-card">
+            <img src="assets/shot-01.png" alt="Viero Screen Time Bank dashboard showing 45 minutes earned and locked apps" />
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <h2>Quick Answers</h2>
-        <h3>How does Viero protect my health and app data?</h3>
-        <p>
-          All health metrics (steps, workouts, active calories) and app-blocking rules stay strictly on your device. We never sell or upload your health or browsing data.
-        </p>
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">How Viero Works</div>
+          <h2>Replace willpower with a loop that actually sticks.</h2>
+          <p>Hard app blockers make you feel punished until you hit "Ignore Limit." Viero turns healthy habits into currency.</p>
+        </div>
 
-        <h3>How do I manage or cancel Viero Pro?</h3>
-        <p>
-          Subscriptions are billed and managed directly through your Apple App Store or Google Play account settings. You can cancel any time at least 24 hours before renewal.
-        </p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01 · MOVE &amp; TRAIN</div>
+            <h3>Sync Steps, Workouts &amp; Calories</h3>
+            <p>Reads your daily activity directly from Apple HealthKit or Google Health Connect on-device. Pick Easy, Balanced, or Strict conversion rules to match your goals.</p>
+          </div>
+          <div class="step-card amber-accent">
+            <div class="step-num">02 · STRICT FOCUS</div>
+            <h3>Put Your Phone Down to Earn</h3>
+            <p>Start a 10, 25, or 45-minute Strict Focus block. Opening another app cancels the session immediately so your focus stays real.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03 · MINDFUL UNLOCK</div>
+            <h3>Unlock Guilt-Free &amp; Refund Early</h3>
+            <p>Spend 10 earned minutes to unlock Instagram, TikTok, or YouTube. Finished scrolling after 4 minutes? Lock back in early to refund your unused time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <h3>How do I delete my data?</h3>
-        <p>
-          Uninstalling Viero or clearing its app storage immediately removes all local balances, streaks, and preferences from your device.
+    <!-- Screenshots Gallery -->
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Inside Viero</div>
+          <h2>Designed for dark-mode clarity and zero friction.</h2>
+          <p>Swipe through the core screens across Android and iOS.</p>
+        </div>
+
+        <div class="gallery-strip">
+          <figure class="shot-item">
+            <div class="shot-frame"><img src="assets/shot-01.png" alt="Earn Your Screen Time dashboard" loading="lazy" /></div>
+            <figcaption class="shot-caption">1. Screen Time Bank</figcaption>
+          </figure>
+          <figure class="shot-item">
+            <div class="shot-frame"><img src="assets/shot-02.png" alt="Turn every step into screen time with HealthKit and Health Connect" loading="lazy" /></div>
+            <figcaption class="shot-caption">2. Move &amp; Train Sync</figcaption>
+          </figure>
+          <figure class="shot-item">
+            <div class="shot-frame"><img src="assets/shot-03.png" alt="Viero Lock shield blocking distracting apps" loading="lazy" /></div>
+            <figcaption class="shot-caption">3. Real OS App Shields</figcaption>
+          </figure>
+          <figure class="shot-item">
+            <div class="shot-frame"><img src="assets/shot-04.png" alt="Strict Focus timer in Amber mode" loading="lazy" /></div>
+            <figcaption class="shot-caption">4. Strict Focus Mode</figcaption>
+          </figure>
+          <figure class="shot-item">
+            <div class="shot-frame"><img src="assets/shot-05.png" alt="Easy, Balanced, or Strict earning pace" loading="lazy" /></div>
+            <figcaption class="shot-caption">5. Your Pace &amp; Rules</figcaption>
+          </figure>
+          <figure class="shot-item">
+            <div class="shot-frame"><img src="assets/shot-06.png" alt="Zero accounts, 100% on-device privacy" loading="lazy" /></div>
+            <figcaption class="shot-caption">6. Private by Design</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Manifesto -->
+    <section id="privacy">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-kicker">Private by Design</div>
+          <h2>Your health and screen habits belong on your phone.</h2>
+          <p>Most screen-time apps require an account and stream your behavior to cloud servers. Viero runs locally.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-num">0</div>
+            <h3>Accounts or Logins</h3>
+            <p>Open Viero and start earning in 30 seconds. No email, password, or cloud profile required.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-num">100%</div>
+            <h3>On-Device Processing</h3>
+            <p>Your steps, workouts, calories, and locked-app choices never leave your device.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-num">0%</div>
+            <h3>Ad Tracking or Data Sales</h3>
+            <p>We never sell, broker, or upload your health or app-usage data. Ever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-kicker">Simple, Fair Pricing</div>
+          <h2>Start free. Upgrade only if you want unlimited shields.</h2>
+          <p>No $99/year surprise subscriptions.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-top">
+              <div class="price-tier">Viero Free</div>
+            </div>
+            <div class="price-amount">$0 <span>forever</span></div>
+            <ul class="feature-list">
+              <li>Up to 3 locked apps</li>
+              <li>Full Move &amp; Train health sync</li>
+              <li>Strict Focus Timer (10m / 25m / 45m)</li>
+              <li>Easy, Balanced &amp; Strict pace presets</li>
+              <li>100% on-device privacy</li>
+            </ul>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-top">
+              <div class="price-tier">Viero Pro</div>
+              <span class="badge-pro">7-DAY FREE TRIAL</span>
+            </div>
+            <div class="price-amount">$29.99 <span>/ year</span></div>
+            <div class="price-alt">or $4.99 / month — cancel anytime</div>
+            <ul class="feature-list">
+              <li>Unlimited locked apps</li>
+              <li>Strict Mode shield protection</li>
+              <li>Full Move &amp; Train + Strict Focus</li>
+              <li>Early access to upcoming Unlock Keys</li>
+              <li>Supports independent, ad-free development</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="price-note">
+          Subscriptions are billed through Apple App Store or Google Play and auto-renew unless cancelled at least 24 hours before the end of the current period. See our <a href="terms.html" style="text-decoration:underline;">Terms of Service</a> and <a href="privacy.html" style="text-decoration:underline;">Privacy Policy</a>.
         </p>
       </div>
-    </main>
+    </section>
 
-    <footer>
-      <span>&copy; 2026 Viero</span>
-      <span>
-        <a href="privacy.html">Privacy Policy</a> &middot;
-        <a href="terms.html">Terms of Service</a> &middot;
+    <!-- Support & FAQ -->
+    <section id="support">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Support &amp; FAQ</div>
+          <h2>Need help or want to join Closed Beta?</h2>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card">
+            <h3>Direct Support</h3>
+            <p>
+              For beta invites, subscription questions, or bug reports, email us directly. Inside Viero, you can also share anonymized local logs via <strong>Settings &rarr; Support &amp; Diagnostics &rarr; Send Logs</strong>.
+            </p>
+            <div class="cta-group" style="margin-bottom:0;">
+              <a class="btn btn-primary" href="mailto:viero.support@gmail.com?subject=Viero%20Support">Email viero.support@gmail.com</a>
+              <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details open>
+              <summary>How does Viero protect my health and app data?</summary>
+              <p>All health metrics (steps, workouts, active calories) and app-blocking rules stay strictly on your device. We never sell, share, or upload your health or app-usage data.</p>
+            </details>
+            <details>
+              <summary>How do I manage or cancel Viero Pro?</summary>
+              <p>Subscriptions are billed and managed directly through your Apple App Store or Google Play account settings. You can cancel anytime at least 24 hours before renewal.</p>
+            </details>
+            <details>
+              <summary>How do I delete all my data?</summary>
+              <p>Because Viero stores everything locally with no cloud account, uninstalling Viero or clearing app storage immediately removes all balances, streaks, and preferences.</p>
+            </details>
+            <details>
+              <summary>How does Android / iOS Beta access work?</summary>
+              <p>Send a quick email to <a href="mailto:viero.support@gmail.com?subject=Viero%20Beta%20Access" style="color:#10F58A;text-decoration:underline;">viero.support@gmail.com</a> with your platform (Android or iOS) and we'll send your Google Play Closed Testing or TestFlight invite as soon as doors open.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Viero. Built for mindful screen time.</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
         <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
-      </span>
-    </footer>
-  </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
