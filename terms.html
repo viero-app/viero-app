@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,18 +10,19 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" data-site-link="index.html">
         <span class="brand-mark">V</span>
         <span>Viero</span>
       </a>
       <nav>
-        <a href="index.html">Support</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a class="active" href="terms.html">Terms of Service</a>
+        <a href="index.html" data-site-link="index.html" data-nav="support">Support</a>
+        <a href="privacy.html" data-site-link="privacy.html" data-nav="privacy">Privacy Policy</a>
+        <a class="active" href="terms.html" data-site-link="terms.html" data-nav="terms">Terms of Service</a>
+        <button type="button" id="lang-toggle" class="lang-switch" aria-label="Switch language">עברית</button>
       </nav>
     </header>
 
-    <main>
+    <main data-lang="en">
       <h1>Viero Terms of Service</h1>
       <p class="meta">
         <strong>Last Updated:</strong> December 22, 2026 &middot;
@@ -63,14 +64,109 @@
       </div>
     </main>
 
+    <main data-lang="he" hidden>
+      <h1>תנאי השימוש של Viero</h1>
+      <p class="meta">
+        <strong>עודכן לאחרונה:</strong> 22 בדצמבר 2026 &middot;
+        <strong>יצירת קשר:</strong> <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
+      </p>
+
+      <div class="card">
+        <p class="legal-note">
+          תרגום זה מוצג לנוחות המשתמשים. במקרה של אי-התאמה, הנוסח המחייב הוא הנוסח באנגלית.
+        </p>
+        <p>הורדה או שימוש באפליקציית Viero מהווים הסכמה לתנאי שימוש אלה.</p>
+
+        <h2>1. תיאור השירות</h2>
+        <p>
+          Viero היא אפליקציה אישית לניהול זמן מסך הממירה פעילות גופנית על המכשיר (דרך Health Connect או Apple Health) וסשנים של טיימר מיקוד ללא טלפון לדקות מסך עבור אפליקציות שנבחרו לנעילה.
+        </p>
+
+        <h2>2. מנויים וחידוש אוטומטי (Viero Pro)</h2>
+        <ul>
+          <li><strong>מסלול חינמי:</strong> כולל את יכולות הצבירה המרכזיות ונעילה של עד 3 אפליקציות.</li>
+          <li><strong>Viero Pro:</strong> פותח נעילה ללא הגבלה של אפליקציות ויכולות Pro באמצעות מנוי המתחדש אוטומטית (<strong>חודשי</strong> או <strong>שנתי</strong>, עם אפשרות ל-<strong>7 ימי ניסיון חינם</strong> בהתאם לזכאות).</li>
+          <li><strong>חיוב וחידוש:</strong> התשלום מחויב דרך חשבון Apple ID או Google Play עם אישור הרכישה (או בתום תקופת הניסיון). המנוי מתחדש אוטומטית אלא אם בוטל לפחות <strong>24 שעות לפני סיום תקופת החיוב הנוכחית</strong>.</li>
+          <li><strong>ניהול וביטול:</strong> ניתן לנהל או לבטל את המנוי בכל עת דרך הגדרות החשבון ב-<strong>Apple App Store</strong> או ב-<strong>Google Play</strong>. מחיקת האפליקציה מהמכשיר אינה מבטלת אוטומטית מנוי פעיל.</li>
+          <li><strong>החלפת מכשיר ומעבר בין פלטפורמות:</strong> מנוי Viero Pro משויך לחשבון Apple ID או Google Play וניתן לשחזור במכשיר חדש <strong>באותה פלטפורמה</strong> דרך <em>שחזור רכישות</em>. מאחר ש-Viero אינה משתמשת בחשבונות ענן, לא ניתן להעביר מנויים או יתרות זמן מסך מקומיות בין iOS לאנדרואיד.</li>
+          <li><strong>החזרים כספיים:</strong> כל בקשות החיוב וההחזרים מטופלות ישירות מול Apple או Google בהתאם למדיניות החנות.</li>
+        </ul>
+
+        <h2>3. הבהרת בריאות ובטיחות</h2>
+        <p>
+          Viero היא כלי פרודוקטיביות ואורח חיים, ואינה מכשיר רפואי. מדדי הפעילות תלויים בספקי הבריאות ובחיישני המכשיר. יש להתאמן בבטיחות ולהתייעץ עם גורם מקצועי לפני התחלת שגרת אימונים חדשה.
+        </p>
+
+        <h2>4. הגבלת אחריות</h2>
+        <p>
+          האפליקציה מסופקת כמות שהיא (As Is) ללא אחריות מכל סוג. מגבלות מערכת הפעלה, אופטימיזציית סוללה או ביטול הרשאות עלולים להשפיע על חסימת האפליקציות. במידה המרבית המותרת בחוק, Viero אינה אחראית לנזקים עקיפים או נלווים הנובעים מהשימוש באפליקציה.
+        </p>
+
+        <h2>5. יצירת קשר</h2>
+        <p>
+          לשאלות בנוגע לתנאי השימוש ניתן לפנות ל-<a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
+        </p>
+      </div>
+    </main>
+
     <footer>
       <span>&copy; 2026 Viero</span>
       <span>
-        <a href="index.html">Support</a> &middot;
-        <a href="privacy.html">Privacy Policy</a> &middot;
+        <a href="index.html" data-site-link="index.html" data-nav="support">Support</a> &middot;
+        <a href="privacy.html" data-site-link="privacy.html" data-nav="privacy">Privacy Policy</a> &middot;
         <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
       </span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const NAV = {
+        en: { title: "Terms of Service — Viero", toggle: "עברית", support: "Support", privacy: "Privacy Policy", terms: "Terms of Service" },
+        he: { title: "תנאי שימוש — Viero", toggle: "EN", support: "תמיכה", privacy: "מדיניות פרטיות", terms: "תנאי שימוש" }
+      };
+
+      function detectLang() {
+        const p = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+        if (p === "he" || p === "iw") return "he";
+        if (p === "en") return "en";
+        const saved = localStorage.getItem("viero_lang");
+        if (saved === "he" || saved === "en") return saved;
+        return "en";
+      }
+
+      let currentLang = detectLang();
+
+      function applyLang(lang, persist) {
+        currentLang = lang;
+        const d = NAV[lang] || NAV.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+        document.title = d.title;
+        document.getElementById("lang-toggle").textContent = d.toggle;
+
+        document.querySelectorAll("main[data-lang]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-lang") !== lang;
+        });
+        document.querySelectorAll("[data-nav]").forEach(function (el) {
+          const key = el.getAttribute("data-nav");
+          if (d[key]) el.textContent = d[key];
+        });
+        document.querySelectorAll("[data-site-link]").forEach(function (el) {
+          const base = el.getAttribute("data-site-link");
+          el.setAttribute("href", lang === "he" ? base + "?lang=he" : base);
+        });
+        if (persist) {
+          try { localStorage.setItem("viero_lang", lang); } catch (e) {}
+        }
+      }
+
+      document.getElementById("lang-toggle").addEventListener("click", function () {
+        applyLang(currentLang === "he" ? "en" : "he", true);
+      });
+
+      applyLang(currentLang, false);
+    })();
+  </script>
 </body>
 </html>

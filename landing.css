@@ -96,6 +96,33 @@ a {
   color: var(--text);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.lang-switch:hover {
+  background: var(--green-dim);
+  transform: translateY(-1px);
+}
+
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -112,6 +139,25 @@ a {
 .header-cta:hover {
   transform: translateY(-1px);
   opacity: 0.94;
+}
+
+/* RTL adjustments */
+[dir="rtl"] .feature-list li::before {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
+[dir="rtl"] .kicker,
+[dir="rtl"] .section-kicker,
+[dir="rtl"] .step-num,
+[dir="rtl"] .eq-box span {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[dir="rtl"] .eq-sep {
+  display: inline-block;
+  transform: scaleX(-1);
 }
 
 /* Hero */

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,21 +10,22 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" data-site-link="index.html">
         <span class="brand-mark">V</span>
         <span>Viero</span>
       </a>
       <nav>
-        <a href="index.html">Support</a>
-        <a class="active" href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html" data-site-link="index.html" data-nav="support">Support</a>
+        <a class="active" href="privacy.html" data-site-link="privacy.html" data-nav="privacy">Privacy Policy</a>
+        <a href="terms.html" data-site-link="terms.html" data-nav="terms">Terms of Service</a>
+        <button type="button" id="lang-toggle" class="lang-switch" aria-label="Switch language">עברית</button>
       </nav>
     </header>
 
-    <main>
+    <main data-lang="en">
       <h1>Viero Privacy Policy</h1>
       <p class="meta">
-        <strong>Last Updated:</strong> December 21, 2026 &middot;
+        <strong>Last Updated:</strong> December 22, 2026 &middot;
         <strong>Contact:</strong> <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
       </p>
 
@@ -86,14 +87,132 @@
       </div>
     </main>
 
+    <main data-lang="he" hidden>
+      <h1>מדיניות הפרטיות של Viero</h1>
+      <p class="meta">
+        <strong>עודכן לאחרונה:</strong> 22 בדצמבר 2026 &middot;
+        <strong>יצירת קשר:</strong> <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
+      </p>
+
+      <div class="card">
+        <p class="legal-note">
+          תרגום זה מוצג לנוחות המשתמשים. במקרה של אי-התאמה, הנוסח המחייב הוא הנוסח באנגלית.
+        </p>
+        <p>
+          אפליקציית Viero פועלת בגישת <strong>פרטיות על המכשיר בלבד (On-Device First)</strong>. נתוני הפעילות הגופנית, יתרות זמן המסך והעדפות הנעילה נשארים על המכשיר ולעולם אינם נמכרים או משותפים עם מפרסמים.
+        </p>
+
+        <h2>1. נתונים שהאפליקציה ניגשת אליהם (מקומית בלבד)</h2>
+
+        <h3>נתוני בריאות וכושר (Android Health Connect / Apple HealthKit)</h3>
+        <p>באישור מפורש בלבד, Viero קוראת רק את הנתונים הבאים:</p>
+        <ul>
+          <li>מספר צעדים יומי</li>
+          <li>משך אימונים / פעילות גופנית</li>
+          <li>קלוריות פעילות שנשרפו</li>
+        </ul>
+        <p>
+          <strong>אופן השימוש:</strong> עיבוד מקומי על המכשיר בלבד לצורך חישוב דקות זמן המסך שנצברו לאותו יום.
+        </p>
+        <ul>
+          <li>איננו מעלים, מוכרים או משתפים נתוני Health Connect או HealthKit עם צד שלישי, רשתות פרסום, מתווכי מידע או כלי אנליטיקה.</li>
+          <li>השימוש במידע המתקבל מ-Google Health Connect כפוף למדיניות <strong>Health Connect Permissions Policy</strong>, כולל דרישות ה-<strong>Limited Use</strong>.</li>
+          <li>השימוש בנתוני Apple HealthKit כפוף להנחיות <strong>App Review Guidelines (סעיף 5.1.3)</strong> של Apple ולעולם אינו משמש לפרסום, שיווק או כריית מידע.</li>
+        </ul>
+
+        <h3>נתוני שימוש ונעילת אפליקציות (Android Usage Access / iOS FamilyControls)</h3>
+        <ul>
+          <li><strong>Android:</strong> באישור הרשאות <code>Usage Access</code> ו-<code>Display Over Other Apps</code>, Viero בודקת איזו אפליקציה פתוחה בחזית אך ורק כדי לאכוף את האפליקציות הנעולות ואת סשני המיקוד הקפדני. האירועים מעובדים מקומית בזמן אמת ואינם נשלחים החוצה.</li>
+          <li><strong>iOS:</strong> Viero משתמשת במסגרות <code>FamilyControls</code>, <code>ManagedSettings</code> ו-<code>DeviceActivity</code> של Apple. בחירת האפליקציות מיוצגת כטוקנים מערכתיים אטומים הנשמרים מקומית במכשיר; ל-Viero אין גישה להיסטוריית גלישה או לתוכן האפליקציות.</li>
+        </ul>
+
+        <h3>אחסון מקומי, לוגי אבחון ודיווח קריסות</h3>
+        <ul>
+          <li>יתרות זמן מסך יומיות, רצפים, רמות קושי, העדפת שפה וסטטוס הדרכה נשמרים מקומית על המכשיר (<code>SharedPreferences</code> באנדרואיד, <code>NSUserDefaults</code> ב-iOS).</li>
+          <li>לוגי אבחון (<code>VieroLogger</code>) נשמרים בזיכרון המקומי בלבד (עד 500 אירועים) ללא מידע מזהה אישי, ומשותפים <strong>רק</strong> בלחיצה יזומה על <strong>הגדרות &larr; שליחת לוגים</strong>.</li>
+          <li>Viero משתמשת ב-<strong>Firebase Crashlytics</strong> לאיסוף דוחות קריסה אנונימיים (עקבות תקלה, גרסת מערכת הפעלה ודגלי מצב לא-אישיים) לצורך תיקון תקלות. דוחות הקריסה לעולם אינם כוללים נתוני בריאות או מידע אישי מזהה.</li>
+        </ul>
+
+        <h2>2. מנויים ותשלומים</h2>
+        <p>
+          בהצטרפות ל-<strong>Viero Pro</strong>, החיוב מתבצע בצורה מאובטחת דרך <strong>Google Play Billing</strong> (אנדרואיד) או <strong>Apple App Store</strong> (iOS), באמצעות <strong>RevenueCat</strong>. Viero אינה אוספת או שומרת פרטי אשראי או תשלום.
+        </p>
+
+        <h2>3. מחיקת נתונים</h2>
+        <p>
+          מאחר שכל המידע נשמר מקומית על המכשיר, הסרת האפליקציה או ניקוי האחסון שלה מוחקים מיד את כל הנתונים. ניתן לבטל הרשאות בריאות או חסימה בכל עת בהגדרות המכשיר.
+        </p>
+
+        <h2>4. פרטיות ילדים</h2>
+        <p>
+          Viero אינה מיועדת לילדים מתחת לגיל 13 ללא פיקוח הורי, ואיננו אוספים ביודעין מידע אישי מילדים.
+        </p>
+
+        <h2>5. יצירת קשר</h2>
+        <p>
+          לשאלות או בקשות בנושא פרטיות ניתן לפנות ל-<a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
+        </p>
+      </div>
+    </main>
+
     <footer>
       <span>&copy; 2026 Viero</span>
       <span>
-        <a href="index.html">Support</a> &middot;
-        <a href="terms.html">Terms of Service</a> &middot;
+        <a href="index.html" data-site-link="index.html" data-nav="support">Support</a> &middot;
+        <a href="terms.html" data-site-link="terms.html" data-nav="terms">Terms of Service</a> &middot;
         <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
       </span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const NAV = {
+        en: { title: "Privacy Policy — Viero", toggle: "עברית", support: "Support", privacy: "Privacy Policy", terms: "Terms of Service" },
+        he: { title: "מדיניות פרטיות — Viero", toggle: "EN", support: "תמיכה", privacy: "מדיניות פרטיות", terms: "תנאי שימוש" }
+      };
+
+      function detectLang() {
+        const p = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+        if (p === "he" || p === "iw") return "he";
+        if (p === "en") return "en";
+        const saved = localStorage.getItem("viero_lang");
+        if (saved === "he" || saved === "en") return saved;
+        return "en";
+      }
+
+      let currentLang = detectLang();
+
+      function applyLang(lang, persist) {
+        currentLang = lang;
+        const d = NAV[lang] || NAV.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+        document.title = d.title;
+        document.getElementById("lang-toggle").textContent = d.toggle;
+
+        document.querySelectorAll("main[data-lang]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-lang") !== lang;
+        });
+        document.querySelectorAll("[data-nav]").forEach(function (el) {
+          const key = el.getAttribute("data-nav");
+          if (d[key]) el.textContent = d[key];
+        });
+        document.querySelectorAll("[data-site-link]").forEach(function (el) {
+          const base = el.getAttribute("data-site-link");
+          el.setAttribute("href", lang === "he" ? base + "?lang=he" : base);
+        });
+        if (persist) {
+          try { localStorage.setItem("viero_lang", lang); } catch (e) {}
+        }
+      }
+
+      document.getElementById("lang-toggle").addEventListener("click", function () {
+        applyLang(currentLang === "he" ? "en" : "he", true);
+      });
+
+      applyLang(currentLang, false);
+    })();
+  </script>
 </body>
 </html>
