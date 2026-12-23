@@ -35,7 +35,7 @@
       </nav>
       <div class="header-actions">
         <button type="button" id="lang-toggle" class="lang-switch" aria-label="Switch language">עברית</button>
-        <a class="header-cta" data-i18n="headerCta" href="https://forms.gle/YGKv2s7Tqx2P1T6u6" target="_blank" rel="noopener noreferrer">
+        <a class="header-cta" data-i18n="headerCta" data-track="beta-header" href="https://forms.gle/YGKv2s7Tqx2P1T6u6" target="_blank" rel="noopener noreferrer">
           Join Beta &rarr;
         </a>
       </div>
@@ -74,7 +74,7 @@
           </div>
 
           <div class="cta-group">
-            <a class="btn btn-primary" data-i18n="ctaPrimary" href="https://forms.gle/YGKv2s7Tqx2P1T6u6" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" data-i18n="ctaPrimary" data-track="beta-hero" href="https://forms.gle/YGKv2s7Tqx2P1T6u6" target="_blank" rel="noopener noreferrer">
               Request Early Access (iOS &amp; Android)
             </a>
             <a class="btn btn-secondary" data-i18n="ctaWatch" href="#watch-film">
@@ -554,7 +554,24 @@
       });
 
       applyLang(currentLang, false);
+
+      // Privacy-friendly, cookie-free Beta signup CTA click tracking (GoatCounter)
+      document.addEventListener("click", function (ev) {
+        const link = ev.target && ev.target.closest ? ev.target.closest('a[href*="forms.gle"]') : null;
+        if (!link) return;
+        const source = link.getAttribute("data-track") || "beta-faq";
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: "click/" + source,
+            title: "Beta Signup Click (" + source + ")",
+            event: true
+          });
+        }
+      });
     })();
   </script>
+  <!-- Privacy-friendly, cookie-free visitor counter (GoatCounter) -->
+  <script data-goatcounter="https://viero-app.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
