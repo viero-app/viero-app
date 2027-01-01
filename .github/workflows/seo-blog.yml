@@ -1,0 +1,85 @@
+name: Viero SEO + GEO Blog Draft
+
+on:
+  schedule:
+    # Twice a week: Monday & Thursday at 09:00 UTC
+    - cron: "0 9 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Optional topic slug from scripts/blog_topics.json (leave blank for next in queue)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate-blog-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Markdown post & rebuild static site
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_SLUG: ${{ github.event.inputs.slug }}
+        run: |
+          if [ -n "$INPUT_SLUG" ]; then
+            python3 scripts/generate_blog_post.py --slug "$INPUT_SLUG" --summary-out /tmp/post_summary.json
+          else
+            python3 scripts/generate_blog_post.py --summary-out /tmp/post_summary.json
+          fi
+
+      - name: Create Pull Request and notify Telegram
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          SLUG=$(python3 -c 'import json; print(json.load(open("/tmp/post_summary.json"))["slug"])')
+          TITLE=$(python3 -c 'import json; print(json.load(open("/tmp/post_summary.json"))["title"])')
+          MD_PATH=$(python3 -c 'import json; print(json.load(open("/tmp/post_summary.json"))["md_rel_path"])')
+          BRANCH="blog/${SLUG}"
+
+          git config user.name "Viero SEO Bot"
+          git config user.email "viero.support@gmail.com"
+          git checkout -B "$BRANCH"
+          git add content/blog/ blog/ sitemap.xml llms.txt robots.txt
+          git commit -m "blog: add ${TITLE}"
+          git push -f origin "$BRANCH"
+
+          PR_BODY=$(python3 - << 'PY'
+          import json
+          s = json.load(open("/tmp/post_summary.json"))
+          faq_md = "\n".join(f"- **{f['q']}** — {f['a']}" for f in s["faq"])
+          print(f"""## New Viero SEO + GEO Blog Post
+
+          - **Title:** {s['title']}
+          - **Category:** {s['category']}
+          - **Length:** ~{s['word_count']} words
+          - **Editable Markdown Source:** `{s['md_rel_path']}` *(edit this file directly on GitHub; HTML, sitemap.xml, and llms.txt rebuild automatically!)*
+
+          ### Quick Answer (GEO)
+          > {s['quick_answer']}
+
+          ### FAQ Preview
+          {faq_md}
+          """)
+          PY
+          )
+
+          PR_URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -z "$PR_URL" ]; then
+            PR_URL=$(gh pr create --base main --head "$BRANCH" --title "Blog: ${TITLE}" --body "$PR_BODY")
+          fi
+          echo "PR_URL=$PR_URL"
+
+          python3 scripts/generate_blog_post.py --summary-out /tmp/post_summary.json --notify-pr "$PR_URL"

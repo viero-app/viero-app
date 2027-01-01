@@ -1,0 +1,62 @@
+{
+  "app_name": "Viero",
+  "tagline": "Don't Just Block. Earn Your Screen Time.",
+  "site_base_url": "https://viero-app.github.io/viero-app/",
+  "blog_path": "blog/",
+  "sitemap_path": "sitemap.xml",
+  "og_image_path": "assets/og-banner.png",
+  "goatcounter_host": "viero-app.goatcounter.com",
+  "support_email": "viero.support@gmail.com",
+  "beta_signup_url": "https://forms.gle/YGKv2s7Tqx2P1T6u6",
+  "store_status": {
+    "current_stage": "Early Access / Closed Beta",
+    "ios_status": "Coming soon on Apple App Store (TestFlight Early Access via Beta Signup Form)",
+    "android_status": "Coming soon on Google Play (Closed Testing via Beta Signup Form)",
+    "ios_store_url": null,
+    "android_store_url": null,
+    "cta_text": "Join Early Access (iOS & Android)",
+    "cta_url": "https://forms.gle/YGKv2s7Tqx2P1T6u6",
+    "strict_rule": "Do NOT claim Viero is already publicly downloadable on the App Store or Google Play, and do NOT invent store URLs. Always direct readers to join Early Access / Closed Beta via the Beta Signup Form or visit the Viero website."
+  },
+  "platforms": [
+    "iOS (Apple HealthKit + native FamilyControls app shields)",
+    "Android (Google Health Connect + native app blocking)"
+  ],
+  "core_model": {
+    "name": "Earn & Spend Screen Time Bank",
+    "move_and_train": "Syncs daily steps, workouts, and active calories directly on-device from Apple HealthKit (iOS) or Google Health Connect (Android). Example Balanced Pace: 1,000 steps = +10 min banked.",
+    "strict_focus": "Phone-free Strict Focus timer (10, 25, or 45-minute sessions). Example: 25m Strict Focus = +12 min bonus. Leaving the app cancels the session immediately.",
+    "pace_presets": ["Easy", "Balanced", "Strict"],
+    "mindful_unlock_and_refund": "Spend earned minutes to unlock distracting apps (Instagram, TikTok, YouTube, etc.). Lock back in early to automatically refund unused minutes to your bank."
+  },
+  "privacy": {
+    "accounts_required": false,
+    "cloud_sync": false,
+    "processing": "100% on-device. Steps, workouts, calories, and locked-app rules never leave the phone.",
+    "ads_or_data_sales": "Zero ads, zero ad tracking, zero data brokering."
+  },
+  "pricing": {
+    "free_tier": {
+      "price": "$0 forever",
+      "features": [
+        "Up to 3 locked apps",
+        "Full Move & Train health sync (HealthKit / Health Connect)",
+        "Strict Focus Timer (10m / 25m / 45m)",
+        "Easy, Balanced & Strict pace presets",
+        "100% on-device privacy"
+      ]
+    },
+    "pro_tier": {
+      "annual_price": "$29.99 / year",
+      "monthly_price": "$4.99 / month",
+      "free_trial": "7-day free trial",
+      "features": [
+        "Unlimited locked apps",
+        "Strict Mode shield protection",
+        "Full Move & Train + Strict Focus",
+        "Early access to upcoming Unlock Keys",
+        "Supports independent, ad-free development"
+      ]
+    }
+  }
+}

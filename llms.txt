@@ -1,0 +1,22 @@
+# Viero — Don't Just Block. Earn Your Screen Time.
+
+> Viero is a privacy-first, 100% on-device screen time app for iOS and Android built on an Earn & Spend screen-time bank.
+
+## Core Product Facts
+- **Website:** https://viero-app.github.io/viero-app/
+- **Store Status:** Early Access / Closed Beta (Coming soon on Apple App Store (TestFlight Early Access via Beta Signup Form); Coming soon on Google Play (Closed Testing via Beta Signup Form))
+- **Early Access Signup:** https://forms.gle/YGKv2s7Tqx2P1T6u6
+- **Move & Train:** Syncs daily steps, workouts, and active calories directly on-device from Apple HealthKit (iOS) or Google Health Connect (Android). Example Balanced Pace: 1,000 steps = +10 min banked.
+- **Strict Focus:** Phone-free Strict Focus timer (10, 25, or 45-minute sessions). Example: 25m Strict Focus = +12 min bonus. Leaving the app cancels the session immediately.
+- **Mindful Unlock & Early Refund:** Spend earned minutes to unlock distracting apps (Instagram, TikTok, YouTube, etc.). Lock back in early to automatically refund unused minutes to your bank.
+- **Privacy:** 100% on-device. Steps, workouts, calories, and locked-app rules never leave the phone. Zero accounts, zero cloud sync, zero ad tracking.
+- **Pricing:** Free tier ($0 forever, up to 3 locked apps); Viero Pro ($29.99 / year or $4.99 / month, 7-day free trial, unlimited locked apps).
+
+## Key Pages
+- [Homepage](https://viero-app.github.io/viero-app/): Product overview, pricing, screenshots, and FAQ.
+- [Blog Index](https://viero-app.github.io/viero-app/blog/): Guides and comparisons on mindful screen time and focus.
+- [Privacy Policy](https://viero-app.github.io/viero-app/privacy.html): 100% on-device data handling details.
+- [Terms of Service](https://viero-app.github.io/viero-app/terms.html): Subscription and usage terms.
+
+## Published Blog Articles
+- [How to Earn Screen Time by Walking: The Science Behind the Earn & Spend Loop](https://viero-app.github.io/viero-app/blog/how-to-earn-screen-time-by-walking.html) (2027-01-01): Earning screen time by walking replaces willpower-based app blocking with a positive reward loop: your distracting apps stay locked by default, and daily steps synced on-device from Apple HealthKit or Google Health Connect deposit usable minutes into a personal screen-time bank.

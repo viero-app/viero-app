@@ -1,0 +1,38 @@
+name: Rebuild Blog HTML on Markdown Edit
+
+on:
+  pull_request:
+    paths:
+      - "content/blog/*.md"
+      - "scripts/viero_facts.json"
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild-html:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild HTML, blog index, sitemap.xml, and llms.txt
+        run: python3 scripts/build_blog.py
+
+      - name: Commit rebuilt static files if changed
+        run: |
+          if [ -n "$(git status --porcelain blog/ sitemap.xml llms.txt robots.txt)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add blog/ sitemap.xml llms.txt robots.txt
+            git commit -m "chore: rebuild blog HTML, sitemap.xml, and llms.txt"
+            git push
+          fi

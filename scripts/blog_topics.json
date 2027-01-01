@@ -1,0 +1,130 @@
+[
+  {
+    "slug": "viero-vs-opal-screen-time-comparison",
+    "category": "Comparison",
+    "title_idea": "Viero vs Opal: Hard Blocking vs Earning Your Screen Time (2027 Comparison)",
+    "target_keyword": "Opal alternative screen time app",
+    "type": "comparison",
+    "competitors": ["Opal"]
+  },
+  {
+    "slug": "viero-vs-one-sec-app-comparison",
+    "category": "Comparison",
+    "title_idea": "Viero vs One Sec: Breathing Delays vs Earning Minutes Through Movement",
+    "target_keyword": "One Sec alternative Android and iOS",
+    "type": "comparison",
+    "competitors": ["One Sec"]
+  },
+  {
+    "slug": "viero-vs-freedom-app-blocker",
+    "category": "Comparison",
+    "title_idea": "Viero vs Freedom: Strict Schedules vs Earn-and-Spend Screen Time",
+    "target_keyword": "Freedom app alternative mobile",
+    "type": "comparison",
+    "competitors": ["Freedom"]
+  },
+  {
+    "slug": "viero-vs-screenzen-comparison",
+    "category": "Comparison",
+    "title_idea": "Viero vs ScreenZen: Which Mindful App Blocker Actually Sticks?",
+    "target_keyword": "ScreenZen alternative earn screen time",
+    "type": "comparison",
+    "competitors": ["ScreenZen"]
+  },
+  {
+    "slug": "why-hard-app-blockers-fail-ignore-limit-trap",
+    "category": "Digital Wellbeing",
+    "title_idea": "Why Hard App Blockers Fail: Escaping the 'Ignore Limit' Trap",
+    "target_keyword": "why screen time limits don't work",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "best-on-device-private-screen-time-apps",
+    "category": "Privacy & Security",
+    "title_idea": "Why Your Screen Time App Should Never Require a Cloud Account",
+    "target_keyword": "private screen time app no account on-device",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "strict-focus-timer-vs-pomodoro-for-phone-addiction",
+    "category": "Focus & Productivity",
+    "title_idea": "Strict Focus vs Pomodoro: How Phone-Free Blocks Beat Regular Timers",
+    "target_keyword": "strict focus timer app phone addiction",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "stop-doomscrolling-without-deleting-instagram-tiktok",
+    "category": "Digital Wellbeing",
+    "title_idea": "How to Stop Doomscrolling Without Deleting Instagram or TikTok",
+    "target_keyword": "how to stop doomscrolling without deleting apps",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "best-apps-that-lock-social-media-until-you-exercise",
+    "category": "Comparison",
+    "title_idea": "Apps That Lock Social Media Until You Walk or Work Out (iOS & Android)",
+    "target_keyword": "app that locks social media until you walk",
+    "type": "comparison",
+    "competitors": ["StepLock", "Opal"]
+  },
+  {
+    "slug": "apple-healthkit-google-health-connect-screen-time-guide",
+    "category": "Guides",
+    "title_idea": "How Apple HealthKit and Google Health Connect Turn Steps Into Focus",
+    "target_keyword": "turn steps into screen time HealthKit Health Connect",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "early-refund-habit-ending-scroll-sessions-faster",
+    "category": "Digital Wellbeing",
+    "title_idea": "The Early-Refund Trick: How Banking Unused Minutes Cuts Scroll Time",
+    "target_keyword": "mindful social media unlocking habit",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "adhd-friendly-screen-time-reward-loop",
+    "category": "Focus & Productivity",
+    "title_idea": "Why Reward-Based Screen Time Works Better Than Punishment for Distracted Brains",
+    "target_keyword": "reward based screen time app ADHD focus",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "best-cross-platform-screen-time-apps-ios-android",
+    "category": "Comparison",
+    "title_idea": "Best Screen Time Apps That Work on Both iOS and Android Without $99 Subscriptions",
+    "target_keyword": "affordable screen time app iOS Android",
+    "type": "comparison",
+    "competitors": ["Opal", "Freedom", "One Sec"]
+  },
+  {
+    "slug": "morning-phone-habit-reset-1000-steps-rule",
+    "category": "Digital Wellbeing",
+    "title_idea": "The 1,000-Step Morning Rule: Breaking Bedtime and Wake-Up Scrolling",
+    "target_keyword": "how to stop checking phone first thing in the morning",
+    "type": "guide",
+    "competitors": []
+  },
+  {
+    "slug": "forest-app-alternative-strict-focus-screen-time",
+    "category": "Comparison",
+    "title_idea": "Forest App Alternative: Turning Focus Sessions Into Real App Unlock Minutes",
+    "target_keyword": "Forest app alternative that blocks apps",
+    "type": "comparison",
+    "competitors": ["Forest"]
+  },
+  {
+    "slug": "how-much-screen-time-is-healthy-earn-spend-budget",
+    "category": "Guides",
+    "title_idea": "Building a Realistic Daily Screen Time Budget With the Earn & Spend Loop",
+    "target_keyword": "how to build a healthy daily screen time budget",
+    "type": "guide",
+    "competitors": []
+  }
+]
