@@ -54,6 +54,6 @@ Viero was built from the ground up with a strict privacy-first architecture. The
 
 If your goal is simple: schedule rigid blocks of time where your phone is entirely unusable and you don't mind cloud accounts, traditional blockers work fine. 
 
-However, if you want to build a sustainable relationship with your device—where every minute of social media or video streaming is consciously paid for with physical steps or productive focus—Viero's Earn & Pass model offers a refreshing, psychologically sound alternative. 
+However, if you want to build a sustainable relationship with your device—where every minute of social media or video streaming is consciously paid for with physical steps or productive focus—Viero's Earn & Spend model offers a refreshing, psychologically sound alternative. 
 
 Ready to test a healthier way to manage your screen time? [Join the Early Access / Closed Beta (iOS & Android)](https://forms.gle/YGKv2s7Tqx2P1T6u6) to secure your spot today.
