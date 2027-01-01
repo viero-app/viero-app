@@ -491,7 +491,7 @@ def render_blog_index(posts: list[dict[str, Any]], facts: dict[str, Any]) -> str
   <main>
     <section class="blog-hero">
       <div class="container">
-        <div class="kicker"><span class="dot"></span><span>Viero Journal &middot; SEO &amp; Digital Wellbeing</span></div>
+        <div class="kicker"><span class="dot"></span><span>Viero Journal &middot; Digital Wellbeing</span></div>
         <h1>Mindful Screen Time, <span>Earned.</span></h1>
         <p>Honest app comparisons, habit science, and practical guides for turning daily steps and phone-free focus into guilt-free screen time.</p>
       </div>
