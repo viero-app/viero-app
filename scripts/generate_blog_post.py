@@ -262,6 +262,61 @@ def send_telegram_pr_preview(summary: dict[str, Any], pr_url: str) -> None:
     print("Sent readable PR preview to Telegram.")
 
 
+def discover_fallback_models(api_key: str, exclude: set[str]) -> list[str]:
+    """Queries /v1beta/models for available generateContent flash/lite/gemma models."""
+    url = f"https://{GEMINI_API_HOST}/v1beta/models?key={urllib.parse.quote(api_key)}"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return []
+    candidates: list[str] = []
+    for m in data.get("models", []):
+        methods = m.get("supportedGenerationMethods") or []
+        if "generateContent" not in methods:
+            continue
+        name = (m.get("name") or "").removeprefix("models/")
+        if not name or name in exclude:
+            continue
+        low = name.lower()
+        if any(bad in low for bad in ("embedding", "imagen", "veo", "tts", "audio", "robotics", "computer-use")):
+            continue
+        if "flash" in low or "gemma-3" in low:
+            candidates.append(name)
+    # Prefer newest flash-lite / flash models first
+    candidates.sort(key=lambda n: ("lite" not in n.lower(), "gemma" in n.lower(), n), reverse=False)
+    return candidates[:6]
+
+
+def call_gemini_with_fallback(api_key: str, primary_model: str, prompt: str, use_grounding: bool) -> dict[str, Any]:
+    attempts: list[tuple[str, bool]] = []
+    if use_grounding:
+        attempts.append((primary_model, True))
+    attempts.append((primary_model, False))
+
+    last_err: Exception | None = None
+    tried_models: set[str] = {primary_model}
+
+    for model, grounding in attempts:
+        print(f"Generating post with {model} (grounding={grounding})...", flush=True)
+        try:
+            return call_gemini(api_key, model, prompt, use_search_grounding=grounding)
+        except RuntimeError as e:
+            last_err = e
+            print(f"Attempt failed ({model}, grounding={grounding}): {e}", flush=True)
+
+    # Dynamic Free-Tier model discovery fallback
+    for alt_model in discover_fallback_models(api_key, tried_models):
+        print(f"Trying discovered fallback model {alt_model} (grounding=False)...", flush=True)
+        try:
+            return call_gemini(api_key, alt_model, prompt, use_search_grounding=False)
+        except RuntimeError as e:
+            last_err = e
+            print(f"Fallback failed ({alt_model}): {e}", flush=True)
+
+    raise RuntimeError(f"All Gemini attempts failed. Last error: {last_err}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a new Viero SEO+GEO blog post via Gemini API.")
     parser.add_argument("--slug", help="Optional specific slug from blog_topics.json (or custom slug)")
@@ -290,16 +345,7 @@ def main() -> None:
     topic = pick_topic(topics, existing_slugs, args.slug)
     prompt = build_prompt(facts, topic, existing_posts)
 
-    use_grounding = not args.no_grounding
-    print(f"Generating post with {args.model} (grounding={use_grounding})...")
-    try:
-        resp = call_gemini(api_key, args.model, prompt, use_search_grounding=use_grounding)
-    except RuntimeError as e:
-        if use_grounding and ("HTTP 400" in str(e) or "HTTP 403" in str(e) or "google_search" in str(e).lower()):
-            print(f"Search grounding unavailable on this model/tier ({e}); retrying without grounding...")
-            resp = call_gemini(api_key, args.model, prompt, use_search_grounding=False)
-        else:
-            raise
+    resp = call_gemini_with_fallback(api_key, args.model, prompt, use_grounding=not args.no_grounding)
     article = extract_json_from_response(resp)
     if topic and topic.get("slug"):
         article["slug"] = topic["slug"]
