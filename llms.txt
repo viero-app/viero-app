@@ -19,4 +19,5 @@
 - [Terms of Service](https://viero-app.github.io/viero-app/terms.html): Subscription and usage terms.
 
 ## Published Blog Articles
+- [Viero vs Opal: Hard Blocking vs Earning Screen Time](https://viero-app.github.io/viero-app/blog/viero-vs-opal-screen-time-comparison.html) (2027-01-01): While Opal relies on strict, subscription-based app blocking and cloud accounts, Viero introduces an 'Earn & Spend' screen time bank. Viero lets you unlock your favorite apps by hitting physical health goals—like daily steps via Apple HealthKit or Google Health Connect—or completing phone-free focus timers, all with 100% on-device privacy and zero mandatory cloud accounts.
 - [How to Earn Screen Time by Walking: The Science Behind the Earn & Spend Loop](https://viero-app.github.io/viero-app/blog/how-to-earn-screen-time-by-walking.html) (2027-01-01): Earning screen time by walking replaces willpower-based app blocking with a positive reward loop: your distracting apps stay locked by default, and daily steps synced on-device from Apple HealthKit or Google Health Connect deposit usable minutes into a personal screen-time bank.
