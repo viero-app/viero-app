@@ -265,7 +265,7 @@ def send_telegram_pr_preview(summary: dict[str, Any], pr_url: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a new Viero SEO+GEO blog post via Gemini API.")
     parser.add_argument("--slug", help="Optional specific slug from blog_topics.json (or custom slug)")
-    parser.add_argument("--model", default=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), help="Gemini model ID")
+    parser.add_argument("--model", default=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), help="Gemini model ID")
     parser.add_argument("--no-grounding", action="store_true", help="Disable Google Search Grounding")
     parser.add_argument("--summary-out", help="Write JSON summary of generated post to this path")
     parser.add_argument("--notify-pr", help="Send Telegram preview using an existing --summary-out JSON and this PR URL")
@@ -290,8 +290,16 @@ def main() -> None:
     topic = pick_topic(topics, existing_slugs, args.slug)
     prompt = build_prompt(facts, topic, existing_posts)
 
-    print(f"Generating post with {args.model} (grounding={not args.no_grounding})...")
-    resp = call_gemini(api_key, args.model, prompt, use_search_grounding=not args.no_grounding)
+    use_grounding = not args.no_grounding
+    print(f"Generating post with {args.model} (grounding={use_grounding})...")
+    try:
+        resp = call_gemini(api_key, args.model, prompt, use_search_grounding=use_grounding)
+    except RuntimeError as e:
+        if use_grounding and ("HTTP 400" in str(e) or "HTTP 403" in str(e) or "google_search" in str(e).lower()):
+            print(f"Search grounding unavailable on this model/tier ({e}); retrying without grounding...")
+            resp = call_gemini(api_key, args.model, prompt, use_search_grounding=False)
+        else:
+            raise
     article = extract_json_from_response(resp)
     if topic and topic.get("slug"):
         article["slug"] = topic["slug"]
