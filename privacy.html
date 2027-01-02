@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Viero</title>
-  <meta name="description" content="Viero Privacy Policy covering on-device Health Connect, Apple HealthKit, FamilyControls, and Crashlytics." />
+  <title>Privacy Policy - Viero</title>
+  <meta name="description" content="Viero Privacy Policy covering on-device Health Connect, Apple HealthKit, Usage Access, FamilyControls, Firebase Crashlytics, and RevenueCat." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -18,23 +18,24 @@
         <a href="index.html" data-site-link="index.html" data-nav="support">Support</a>
         <a class="active" href="privacy.html" data-site-link="privacy.html" data-nav="privacy">Privacy Policy</a>
         <a href="terms.html" data-site-link="terms.html" data-nav="terms">Terms of Service</a>
-        <button type="button" id="lang-toggle" class="lang-switch" aria-label="Switch language">עברית</button>
+        <button type="button" id="lang-toggle" class="lang-switch" aria-label="Switch language">🌐 EN / עברית</button>
       </nav>
     </header>
 
     <main data-lang="en">
       <h1>Viero Privacy Policy</h1>
       <p class="meta">
-        <strong>Last Updated:</strong> December 22, 2026 &middot;
+        <strong>Last Updated:</strong> January 2, 2027 &middot;
+        <strong>Operator:</strong> Shahar (Independent Developer, Israel) &middot;
         <strong>Contact:</strong> <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
       </p>
 
       <div class="card">
         <p>
-          Viero ("we", "our", or "the App") is designed with an <strong>on-device-first privacy model</strong>. Your fitness activity, screen-time balances, and app-locking preferences stay on your phone and are never sold or shared with advertisers.
+          Viero, operated by <strong>Shahar</strong> (an independent developer based in Israel, "we", "our", or "the App"), is built with an <strong>on-device-first privacy model</strong>. Your fitness activity, screen-time balances, and app-locking preferences stay on your phone and are never sold or shared with advertisers. A small set of off-device services (crash reporting and subscription billing) are used strictly to keep the App stable and manage Viero Pro subscriptions, as detailed below.
         </p>
 
-        <h2>1. Data We Access (On-Device Only)</h2>
+        <h2>1. Data Processed On-Device Only</h2>
 
         <h3>Health &amp; Fitness Data (Android Health Connect / Apple HealthKit)</h3>
         <p>With your explicit permission, Viero reads only:</p>
@@ -48,41 +49,63 @@
         </p>
         <ul>
           <li>We <strong>never</strong> upload, sell, or share Health Connect or HealthKit data with any third party, advertising network, data broker, or analytics platform.</li>
-          <li>Our use of information received from Google Health Connect adheres to the <strong>Health Connect Permissions Policy</strong>, including the <strong>Limited Use</strong> requirements.</li>
-          <li>Our use of Apple HealthKit data adheres to Apple's <strong>App Review Guidelines (Section 5.1.3)</strong> and is never used for advertising, marketing, or data mining.</li>
+          <li>Our use of information received from Google Health Connect adheres to the <a href="https://support.google.com/googleplay/android-developer/answer/12991134" target="_blank" rel="noopener noreferrer">Google Health Connect Permissions Policy</a>, including the <strong>Limited Use</strong> requirements.</li>
+          <li>Our use of Apple HealthKit data adheres to Apple's <a href="https://developer.apple.com/app-store/review/guidelines/#health-and-health-research" target="_blank" rel="noopener noreferrer">App Review Guidelines (Section 5.1.3)</a> and is never used for advertising, marketing, or data mining.</li>
         </ul>
 
         <h3>App Usage &amp; Shielding Data (Android Usage Access / iOS FamilyControls)</h3>
         <ul>
-          <li><strong>Android:</strong> With your permission (<code>Usage Access</code> and <code>Display Over Other Apps</code>), Viero checks which app is currently in the foreground solely to enforce your selected Locked Apps and Strict Focus sessions. Foreground app events are processed locally in real time and are never uploaded.</li>
-          <li><strong>iOS:</strong> Viero uses Apple's <code>FamilyControls</code>, <code>ManagedSettings</code>, and <code>DeviceActivity</code> frameworks. App selections are represented as opaque system tokens managed by iOS and stored locally in the app's private App Group container; Viero cannot read your personal browsing history or app contents.</li>
+          <li><strong>Android:</strong> With your permission (<code>Usage Access</code> and <code>Display Over Other Apps</code>), Viero checks only the package identifier of the app currently in the foreground, solely in real time on your device, to determine whether it matches your selected Locked Apps or an active Strict Focus session. <strong>Viero never reads app contents, messages, or browsing history, never logs or stores a history of which apps you open, and never transmits foreground app information off your device.</strong></li>
+          <li><strong>iOS:</strong> Viero uses Apple's <code>FamilyControls</code>, <code>ManagedSettings</code>, and <code>DeviceActivity</code> frameworks. App selections are represented as opaque system tokens managed by iOS and stored locally in the App's private App Group container; Viero cannot read your personal browsing history or app contents.</li>
         </ul>
 
-        <h3>Local Storage, Diagnostic Logs &amp; Crash Reporting</h3>
+        <h3>Local Preferences &amp; Diagnostic Buffer</h3>
         <ul>
-          <li>Daily screen-time balances, streaks, conversion presets, and onboarding status are stored locally on your device (<code>SharedPreferences</code> on Android, <code>NSUserDefaults</code> on iOS).</li>
-          <li>Diagnostic logs (<code>VieroLogger</code>) are stored only in local memory (500-entry ring buffer) without personal identifiers and are <strong>only</strong> shared if you explicitly tap <strong>Settings &rarr; Send Logs</strong>.</li>
-          <li>Viero uses <strong>Firebase Crashlytics</strong> to collect anonymized crash stack traces, device/OS version, and non-personal state flags so we can diagnose and fix crashes quickly. Crash reports never include your health metrics or personal identity.</li>
+          <li>Daily screen-time balances, streaks, difficulty and conversion presets, language preference, and onboarding status are stored locally in your device's standard app storage.</li>
+          <li>Recent technical diagnostic events are kept temporarily in local memory without personal identifiers so you can inspect or share them if you encounter a bug.</li>
         </ul>
 
-        <h2>2. Subscriptions &amp; Payments</h2>
+        <h2>2. Off-Device &amp; Third-Party Services</h2>
+        <p>Viero does not require an account and does not run its own user database. Limited off-device data is processed only in the following cases:</p>
+        <ul>
+          <li>
+            <strong>Crash Diagnostics (Firebase Crashlytics by Google):</strong> Viero uses Firebase Crashlytics to diagnose and fix crashes. Crashlytics collects <strong>pseudonymous</strong> diagnostic data - including a Crashlytics Installation UUID, crash stack traces, device model, operating-system version, and non-personal app state flags. Crash reports never include your health metrics, locked-app names, or direct personal identity. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+          </li>
+          <li>
+            <strong>Subscriptions &amp; Payments (RevenueCat, Apple App Store, Google Play Billing):</strong> If you subscribe to <strong>Viero Pro</strong>, payment is processed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple App Store</a> (iOS) or <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play Billing</a> (Android). Subscription status and entitlement restoration are managed via <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">RevenueCat</a>, which receives an anonymous App User ID, IP address, store purchase receipts, and subscription state. Viero never receives or stores your credit card or payment details.
+          </li>
+          <li>
+            <strong>Optional Support &amp; Diagnostic Logs (<code>Settings &rarr; Send Logs</code>):</strong> Diagnostic logs are <strong>only</strong> sent off-device if you explicitly tap <strong>Settings &rarr; Send Logs</strong>, which opens your device's email or share sheet to send the log text to <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a> (hosted on Gmail). Sending logs or contacting support by email will expose your sender email address and any details you include in your message.
+          </li>
+        </ul>
+
+        <h2>3. Legal Bases, International Transfers, Retention &amp; Security</h2>
+        <ul>
+          <li><strong>Legal Bases:</strong> We process health and app-shielding permissions based on your explicit <strong>consent</strong> (which you can revoke anytime in device Settings); subscription data to <strong>perform our contract</strong> with you; and crash diagnostics based on our <strong>legitimate interest</strong> in maintaining app stability and security.</li>
+          <li><strong>International Data Transfers:</strong> Firebase Crashlytics (Google) and RevenueCat process data on servers located in the <strong>United States</strong> and other jurisdictions, relying on recognized legal transfer mechanisms such as Standard Contractual Clauses (SCCs).</li>
+          <li><strong>Data Retention:</strong> Local data stays on your device until you clear it or uninstall the App. Firebase Crashlytics reports are retained for up to <strong>90 days</strong> per Firebase's default retention policy. RevenueCat retains anonymous subscription and receipt records as needed to verify entitlements and restore purchases. Support emails and voluntarily sent diagnostic logs in Gmail are retained only as long as needed to resolve your issue (and no longer than <strong>12 months</strong>, or earlier upon your deletion request).</li>
+          <li><strong>Security Safeguards:</strong> All off-device transmissions (Crashlytics, RevenueCat, and store billing) are encrypted in transit using <strong>Transport Layer Security (TLS)</strong>.</li>
+        </ul>
+
+        <h2>4. Data Deletion</h2>
+        <ul>
+          <li><strong>Local Data:</strong> Uninstalling Viero or clearing its app storage immediately deletes all <strong>local</strong> data on your device. Note that operating-system cloud backups (such as iCloud Backup or Google Auto Backup) may include standard app preferences unless you exclude Viero or disable backups in your device settings. You can revoke Health or App Blocking permissions at any time in your device's system Settings.</li>
+          <li><strong>Off-Device Data:</strong> To request deletion of support/diagnostic emails or RevenueCat records associated with your anonymous App User ID, email <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>. Crashlytics diagnostic reports expire automatically after their retention window.</li>
+        </ul>
+
+        <h2>5. Your Privacy Rights</h2>
         <p>
-          If you subscribe to <strong>Viero Pro</strong>, billing is processed securely by <strong>Google Play Billing</strong> (Android) or <strong>Apple App Store</strong> (iOS), managed via <strong>RevenueCat</strong>. Viero does not collect or store your credit card or payment details.
+          Depending on your jurisdiction (including Israel, the European Union / European Economic Area, the United Kingdom, and California), you may have the right to request access to, correction of, deletion of, or portability of your personal data, to withdraw consent at any time, and to lodge a complaint with a supervisory data protection authority (such as the Israeli Privacy Protection Authority or your local authority). To exercise any right, contact <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
         </p>
 
-        <h2>3. Data Deletion</h2>
+        <h2>6. Children's Privacy</h2>
         <p>
-          Because Viero stores your activity and preferences locally on your device, uninstalling the App or clearing its storage immediately deletes all local data. You can revoke Health or App Blocking permissions at any time in your device's system Settings.
+          Viero is not directed to children under <strong>13</strong> (or under <strong>16</strong> in the EU/EEA) without verifiable parental consent, and we do not knowingly collect personal information from children.
         </p>
 
-        <h2>4. Children's Privacy</h2>
+        <h2>7. Contact &amp; Language</h2>
         <p>
-          Viero is not directed to children under 13 without parental supervision, and we do not knowingly collect personal information from children.
-        </p>
-
-        <h2>5. Contact Us</h2>
-        <p>
-          For privacy questions or requests, email <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
+          This Privacy Policy is published in English and Hebrew. In the event of any conflict between the two versions, the <strong>English version</strong> shall prevail. For privacy questions or requests, email Shahar at <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
         </p>
       </div>
     </main>
@@ -90,7 +113,8 @@
     <main data-lang="he" hidden>
       <h1>מדיניות הפרטיות של Viero</h1>
       <p class="meta">
-        <strong>עודכן לאחרונה:</strong> 22 בדצמבר 2026 &middot;
+        <strong>עודכן לאחרונה:</strong> 2 בינואר 2027 &middot;
+        <strong>מפעיל:</strong> שחר (מפתח עצמאי, ישראל) &middot;
         <strong>יצירת קשר:</strong> <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>
       </p>
 
@@ -99,10 +123,10 @@
           תרגום זה מוצג לנוחות המשתמשים. במקרה של אי-התאמה, הנוסח המחייב הוא הנוסח באנגלית.
         </p>
         <p>
-          אפליקציית Viero פועלת בגישת <strong>פרטיות על המכשיר בלבד (On-Device First)</strong>. נתוני הפעילות הגופנית, יתרות זמן המסך והעדפות הנעילה נשארים על המכשיר ולעולם אינם נמכרים או משותפים עם מפרסמים.
+          אפליקציית Viero, המופעלת על ידי <strong>שחר</strong> (מפתח עצמאי מישראל), פועלת ב<strong>גישת פרטיות מקומית תחילה (On-Device First)</strong>. נתוני הפעילות הגופנית, יתרות זמן המסך והעדפות הנעילה נשארים על המכשיר ולעולם אינם נמכרים או משותפים עם מפרסמים. מספר מצומצם של שירותים מחוץ למכשיר (דיווח קריסות וניהול מנויים) משמש אך ורק לשמירה על יציבות האפליקציה וניהול מנויי Viero Pro, כמפורט להלן.
         </p>
 
-        <h2>1. נתונים שהאפליקציה ניגשת אליהם (מקומית בלבד)</h2>
+        <h2>1. נתונים המעובדים על המכשיר בלבד</h2>
 
         <h3>נתוני בריאות וכושר (Android Health Connect / Apple HealthKit)</h3>
         <p>באישור מפורש בלבד, Viero קוראת רק את הנתונים הבאים:</p>
@@ -116,47 +140,69 @@
         </p>
         <ul>
           <li>איננו מעלים, מוכרים או משתפים נתוני Health Connect או HealthKit עם צד שלישי, רשתות פרסום, מתווכי מידע או כלי אנליטיקה.</li>
-          <li>השימוש במידע המתקבל מ-Google Health Connect כפוף למדיניות <strong>Health Connect Permissions Policy</strong>, כולל דרישות ה-<strong>Limited Use</strong>.</li>
-          <li>השימוש בנתוני Apple HealthKit כפוף להנחיות <strong>App Review Guidelines (סעיף 5.1.3)</strong> של Apple ולעולם אינו משמש לפרסום, שיווק או כריית מידע.</li>
+          <li>השימוש במידע המתקבל מ-Google Health Connect כפוף למדיניות <a href="https://support.google.com/googleplay/android-developer/answer/12991134" target="_blank" rel="noopener noreferrer">Google Health Connect Permissions Policy</a>, כולל דרישות ה-<strong>Limited Use</strong>.</li>
+          <li>השימוש בנתוני Apple HealthKit כפוף להנחיות <a href="https://developer.apple.com/app-store/review/guidelines/#health-and-health-research" target="_blank" rel="noopener noreferrer">App Review Guidelines (סעיף 5.1.3)</a> של Apple ולעולם אינו משמש לפרסום, שיווק או כריית מידע.</li>
         </ul>
 
         <h3>נתוני שימוש ונעילת אפליקציות (Android Usage Access / iOS FamilyControls)</h3>
         <ul>
-          <li><strong>Android:</strong> באישור הרשאות <code>Usage Access</code> ו-<code>Display Over Other Apps</code>, Viero בודקת איזו אפליקציה פתוחה בחזית אך ורק כדי לאכוף את האפליקציות הנעולות ואת סשני המיקוד הקפדני. האירועים מעובדים מקומית בזמן אמת ואינם נשלחים החוצה.</li>
-          <li><strong>iOS:</strong> Viero משתמשת במסגרות <code>FamilyControls</code>, <code>ManagedSettings</code> ו-<code>DeviceActivity</code> של Apple. בחירת האפליקציות מיוצגת כטוקנים מערכתיים אטומים הנשמרים מקומית במכשיר; ל-Viero אין גישה להיסטוריית גלישה או לתוכן האפליקציות.</li>
+          <li><strong>Android:</strong> באישור הרשאות <code>Usage Access</code> ו-<code>Display Over Other Apps</code>, Viero בודקת רק את מזהה האפליקציה (package identifier) הפתוחה כעת בחזית, בזמן אמת ועל המכשיר בלבד, כדי לבדוק אם היא תואמת לאפליקציות הנעולות שבחרת או לסשן מיקוד קפדני פעיל. <strong>Viero לעולם אינה קוראת תוכן אפליקציות, הודעות או היסטוריית גלישה, אינה מתעדת או שומרת היסטוריה של אפליקציות שפתחת, ואינה שולחת מידע על אפליקציות בחזית מחוץ למכשיר.</strong></li>
+          <li><strong>iOS:</strong> Viero משתמשת במסגרות <code>FamilyControls</code>, <code>ManagedSettings</code> ו-<code>DeviceActivity</code> של Apple. בחירת האפליקציות מיוצגת כטוקנים מערכתיים אטומים הנשמרים מקומית במכל הפרטי של האפליקציה (private App Group container); ל-Viero אין גישה להיסטוריית גלישה או לתוכן האפליקציות.</li>
         </ul>
 
-        <h3>אחסון מקומי, לוגי אבחון ודיווח קריסות</h3>
+        <h3>העדפות מקומיות ומאגר אבחון</h3>
         <ul>
-          <li>יתרות זמן מסך יומיות, רצפים, רמות קושי, העדפת שפה וסטטוס הדרכה נשמרים מקומית על המכשיר (<code>SharedPreferences</code> באנדרואיד, <code>NSUserDefaults</code> ב-iOS).</li>
-          <li>לוגי אבחון (<code>VieroLogger</code>) נשמרים בזיכרון המקומי בלבד (עד 500 אירועים) ללא מידע מזהה אישי, ומשותפים <strong>רק</strong> בלחיצה יזומה על <strong>הגדרות &larr; שליחת לוגים</strong>.</li>
-          <li>Viero משתמשת ב-<strong>Firebase Crashlytics</strong> לאיסוף דוחות קריסה אנונימיים (עקבות תקלה, גרסת מערכת הפעלה ודגלי מצב לא-אישיים) לצורך תיקון תקלות. דוחות הקריסה לעולם אינם כוללים נתוני בריאות או מידע אישי מזהה.</li>
+          <li>יתרות זמן מסך יומיות, רצפים, רמות קושי והגדרות המרה, העדפת שפה וסטטוס הדרכה נשמרים מקומית באחסון האפליקציה הסטנדרטי על המכשיר.</li>
+          <li>אירועי אבחון טכניים אחרונים נשמרים זמנית בזיכרון המקומי ללא מזהים אישיים כדי לאפשר לך לבדוק או לשתף אותם במקרה של תקלה.</li>
         </ul>
 
-        <h2>2. מנויים ותשלומים</h2>
+        <h2>2. שירותים מחוץ למכשיר וצד שלישי</h2>
+        <p>Viero אינה דורשת יצירת חשבון ואינה מנהלת מאגר משתמשים משלה. עיבוד מידע מוגבל מחוץ למכשיר מתבצע רק במקרים הבאים:</p>
+        <ul>
+          <li>
+            <strong>דיווח קריסות (Firebase Crashlytics של Google):</strong> Viero משתמשת ב-Firebase Crashlytics לאיתור ותיקון קריסות. Crashlytics אוספת נתוני אבחון <strong>פסאודונימיים</strong> (pseudonymous) - כולל מזהה התקנה (Crashlytics Installation UUID), עקבות תקלה, דגם המכשיר, גרסת מערכת הפעלה ודגלי מצב לא-אישיים. דוחות הקריסה לעולם אינם כוללים נתוני בריאות, שמות אפליקציות נעולות או זהות אישית ישירה. ראו <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a> ו-<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות של Google</a>.
+          </li>
+          <li>
+            <strong>מנויים ותשלומים (RevenueCat, Apple App Store, Google Play Billing):</strong> בהצטרפות ל-<strong>Viero Pro</strong>, התשלום מעובד על ידי <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple App Store</a> (iOS) או <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play Billing</a> (אנדרואיד). ניהול סטטוס המנוי ושחזור רכישות מתבצעים דרך <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer">RevenueCat</a>, המקבלת מזהה משתמש אנונימי של האפליקציה (App User ID), כתובת IP, קבלות רכישה וסטטוס מנוי. Viero אינה מקבלת או שומרת פרטי כרטיס אשראי או תשלום.
+          </li>
+          <li>
+            <strong>תמיכה ולוגי אבחון אופציונליים (<code>הגדרות &larr; שליחת לוגים</code>):</strong> לוגי אבחון נשלחים מחוץ למכשיר <strong>רק</strong> בלחיצה יזומה על <strong>הגדרות &larr; שליחת לוגים</strong>, הפותחת את אפליקציית המייל או תפריט השיתוף במכשיר לשליחה אל <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a> (ב-Gmail). שליחת לוגים או פנייה לתמיכה במייל חושפת את כתובת המייל של השולח ואת הפרטים שתבחר לכלול בהודעה.
+          </li>
+        </ul>
+
+        <h2>3. בסיס משפטי, העברות מידע בינלאומיות, שמירה ואבטחה</h2>
+        <ul>
+          <li><strong>בסיס משפטי:</strong> אנו מעבדים הרשאות בריאות וחסימת אפליקציות על בסיס <strong>הסכמתך המפורשת</strong> (שניתן לבטל בכל עת בהגדרות המכשיר); נתוני מנוי לצורך <strong>ביצוע חוזה</strong> איתך; ונתוני קריסות על בסיס <strong>אינטרס לגיטימי</strong> לשמירה על יציבות ואבטחת האפליקציה.</li>
+          <li><strong>העברות מידע בינלאומיות:</strong> Firebase Crashlytics (Google) ו-RevenueCat מעבדות מידע בשרתים הממוקמים ב<strong>ארצות הברית</strong> ובמדינות נוספות, בהסתמך על מנגנוני הגנה מוכרים כגון סעיפים חוזיים סטנדרטיים (Standard Contractual Clauses - SCCs).</li>
+          <li><strong>זמני שמירה:</strong> נתונים מקומיים נשמרים במכשיר עד לניקויים או הסרת האפליקציה. דוחות Firebase Crashlytics נשמרים עד <strong>90 יום</strong> בהתאם למדיניות ברירת המחדל של Firebase. RevenueCat שומרת רשומות מנוי וקבלות אנונימיות כנדרש לאימות זכאות ושחזור רכישות. מיילי תמיכה ולוגי אבחון שנשלחו ל-Gmail נשמרים רק למשך הזמן הנדרש לטיפול בפנייה (ולא יותר מ-<strong>12 חודשים</strong>, או פחות לבקשתך).</li>
+          <li><strong>אמצעי אבטחה:</strong> כל התקשורת מחוץ למכשיר (Crashlytics, RevenueCat וחיוב חנויות) מוצפנת בתעבורה באמצעות <strong>Transport Layer Security (TLS)</strong>.</li>
+        </ul>
+
+        <h2>4. מחיקת נתונים</h2>
+        <ul>
+          <li><strong>נתונים מקומיים:</strong> הסרת Viero או ניקוי האחסון שלה מוחקים מיד את כל <strong>הנתונים המקומיים</strong> במכשיר. יש לשים לב שגיבויי ענן של מערכת ההפעלה (כגון iCloud Backup או Google Auto Backup) עשויים לכלול העדפות אפליקציה סטנדרטיות אלא אם הוחרגו או בוטלו בהגדרות הגיבוי של המכשיר. ניתן לבטל הרשאות בריאות או חסימה בכל עת בהגדרות המכשיר.</li>
+          <li><strong>נתונים מחוץ למכשיר:</strong> לבקשת מחיקה של מיילי תמיכה/לוגים או רשומות RevenueCat המשויכות למזהה המשתמש האנונימי שלך, ניתן לפנות ל-<a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>. דוחות Crashlytics נמחקים אוטומטית בתום תקופת השמירה.</li>
+        </ul>
+
+        <h2>5. זכויות הפרטיות שלך</h2>
         <p>
-          בהצטרפות ל-<strong>Viero Pro</strong>, החיוב מתבצע בצורה מאובטחת דרך <strong>Google Play Billing</strong> (אנדרואיד) או <strong>Apple App Store</strong> (iOS), באמצעות <strong>RevenueCat</strong>. Viero אינה אוספת או שומרת פרטי אשראי או תשלום.
+          בהתאם לדין החל במקום מגוריך (כולל ישראל, האיחוד האירופי / EEA, בריטניה וקליפורניה), עשויה לעמוד לך הזכות לבקש עיון, תיקון, מחיקה או ניידות של מידע אישי, לבטל הסכמה בכל עת, ולהגיש תלונה לרשות הגנת פרטיות מוסמכת (כגון הרשות להגנת הפרטיות בישראל או הרשות המקומית שלך). למימוש זכויותיך ניתן לפנות ל-<a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
         </p>
 
-        <h2>3. מחיקת נתונים</h2>
+        <h2>6. פרטיות ילדים</h2>
         <p>
-          מאחר שכל המידע נשמר מקומית על המכשיר, הסרת האפליקציה או ניקוי האחסון שלה מוחקים מיד את כל הנתונים. ניתן לבטל הרשאות בריאות או חסימה בכל עת בהגדרות המכשיר.
+          Viero אינה מיועדת לילדים מתחת לגיל <strong>13</strong> (או מתחת לגיל <strong>16</strong> ב-EU/EEA) ללא הסכמת הורה ניתנת לאימות, ואיננו אוספים ביודעין מידע אישי מילדים.
         </p>
 
-        <h2>4. פרטיות ילדים</h2>
+        <h2>7. יצירת קשר ושפה</h2>
         <p>
-          Viero אינה מיועדת לילדים מתחת לגיל 13 ללא פיקוח הורי, ואיננו אוספים ביודעין מידע אישי מילדים.
-        </p>
-
-        <h2>5. יצירת קשר</h2>
-        <p>
-          לשאלות או בקשות בנושא פרטיות ניתן לפנות ל-<a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
+          מדיניות פרטיות זו מפורסמת באנגלית ובעברית. במקרה של סתירה בין הגרסאות, <strong>הנוסח באנגלית</strong> יגבר. לשאלות או בקשות בנושא פרטיות ניתן לפנות לשחר בכתובת <a href="mailto:viero.support@gmail.com">viero.support@gmail.com</a>.
         </p>
       </div>
     </main>
 
     <footer>
-      <span>&copy; 2026 Viero</span>
+      <span>&copy; 2027 Viero (Shahar)</span>
       <span>
         <a href="index.html" data-site-link="index.html" data-nav="support">Support</a> &middot;
         <a href="terms.html" data-site-link="terms.html" data-nav="terms">Terms of Service</a> &middot;
@@ -168,8 +214,8 @@
   <script>
     (function () {
       const NAV = {
-        en: { title: "Privacy Policy — Viero", toggle: "עברית", support: "Support", privacy: "Privacy Policy", terms: "Terms of Service" },
-        he: { title: "מדיניות פרטיות — Viero", toggle: "EN", support: "תמיכה", privacy: "מדיניות פרטיות", terms: "תנאי שימוש" }
+        en: { title: "Privacy Policy - Viero", toggle: "🌐 EN / עברית", support: "Support", privacy: "Privacy Policy", terms: "Terms of Service" },
+        he: { title: "מדיניות פרטיות - Viero", toggle: "🌐 עברית / EN", support: "תמיכה", privacy: "מדיניות פרטיות", terms: "תנאי שימוש" }
       };
 
       function detectLang() {
